@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Wife 💛</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg,#fff8dc,#ffec8b,#fff3cd);
+    color: #795b20;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 30;
+}
+
+.screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.box {
+    background: #fffdf4;
+    padding: 35px 25px;
+    width: 100%;
+    max-width: 390px;
+    border-radius: 30px;
+    box-shadow: 0 12px 35px #d8ae5040;
+    border: 2px solid #f6df91;
+}
+
+.sunflower {
+    font-size: 75px;
+    animation: sway 3s infinite ease-in-out;
+}
+
+h1 {
+    color: #c49322;
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+p {
+    line-height: 1.8;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin-top: 22px;
+    border-radius: 25px;
+    border: 2px solid #f2d16c;
+    background: #fffaf0;
+    text-align: center;
+    font-size: 16px;
+    outline: none;
+}
+
+button {
+    border: none;
+    background: #e8b936;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #c99a20;
+    transform: scale(1.04);
+}
+
+#error {
+    color: #d65b5b;
+    margin-top: 12px;
+}
+
+#main {
+    display: none;
+    padding: 30px 18px;
+    max-width: 650px;
+    margin: auto;
+}
+
+.top {
+    padding: 25px 0;
+}
+
+.top h1 {
+    font-size: clamp(32px,8vw,48px);
+}
+
+.subtitle {
+    color: #a27a29;
+}
+
+.letter-card {
+    background: #fffdf4;
+    padding: 30px 23px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px #d8ae5030;
+    border: 2px dashed #eac65e;
+    margin-top: 20px;
+}
+
+.letter-card h2 {
+    color: #c49322;
+    margin-bottom: 20px;
+}
+
+.message {
+    line-height: 2;
+    font-size: 16px;
+    color: #795b20;
+    white-space: pre-line;
+}
+
+#secretLetter {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: #fff5d6;
+    border-radius: 20px;
+    animation: appear 1s;
+}
+
+footer {
+    margin: 35px 0;
+    color: #ad8735;
+    font-size: 14px;
+}
+
+.flower {
+    position: fixed;
+    bottom: -40px;
+    animation: float 8s linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sway {
+    0%,100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+}
+
+/* PENGUIN */
+
+#penguin {
+    position: fixed;
+    bottom: 12px;
+    left: -115px;
+    width: 105px;
+    height: 140px;
+    z-index: 20;
+    transition: left .7s ease, right .7s ease;
+    pointer-events: none;
+}
+
+#penguin.show-left {
+    left: 5px;
+}
+
+#penguin.show-right {
+    left: auto;
+    right: 5px;
+}
+
+.penguin-body {
+    position: relative;
+    width: 85px;
+    height: 110px;
+    margin: auto;
+    background: #30343b;
+    border-radius: 50% 50% 45% 45%;
+    animation: penguinBounce 1s infinite ease-in-out;
+    overflow: hidden;
+}
+
+.penguin-head {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 65px;
+    height: 65px;
+    background: #30343b;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.penguin-belly {
+    position: absolute;
+    bottom: -12px;
+    left: 12px;
+    width: 61px;
+    height: 75px;
+    background: #fffdf4;
+    border-radius: 50%;
+}
+
+.penguin-eye {
+    position: absolute;
+    top: 26px;
+    width: 8px;
+    height: 11px;
+    background: white;
+    border-radius: 50%;
+    animation: blink 4s infinite;
+}
+
+.left-eye { left: 20px; }
+.right-eye { right: 20px; }
+
+.penguin-beak {
+    position: absolute;
+    top: 40px;
+    left: 27px;
+    width: 14px;
+    height: 10px;
+    background: #ffb52e;
+    clip-path: polygon(0 0,100% 0,50% 100%);
+}
+
+.penguin-wing {
+    position: absolute;
+    top: 45px;
+    width: 22px;
+    height: 48px;
+    background: #242831;
+    border-radius: 50%;
+}
+
+.left-wing {
+    left: -5px;
+    transform: rotate(20deg);
+}
+
+.right-wing {
+    right: -5px;
+    transform: rotate(-20deg);
+}
+
+.penguin-feet {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+.penguin-feet span {
+    width: 25px;
+    height: 10px;
+    background: #ffb52e;
+    border-radius: 50%;
+}
+
+.penguin-speech {
+    position: absolute;
+    top: -28px;
+    left: 0;
+    background: white;
+    color: #a77c19;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px #0002;
+}
+
+@keyframes penguinBounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes blink {
+    0%,45%,50%,100% { transform: scaleY(1); }
+    47%,48% { transform: scaleY(.1); }
+}
+
+@media(max-width:480px) {
+    .box { padding: 30px 20px; }
+    .letter-card { padding: 25px 18px; }
+    .message { font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- PASSWORD PAGE -->
+
+<section class="screen" id="passwordScreen">
+
+    <div class="box">
+
+        <div class="sunflower">🌻</div>
+
+        <h1>Hello, My Wife!</h1>
+
+        <p>
+            I have a little surprise for you.
+            Only my favorite person can open this. 💛
+        </p>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter our secret password..."
+            onkeydown="if(event.key==='Enter') unlock()"
+        >
+
+        <button onclick="unlock()">
+            Open My Surprise hehe 💌
+        </button>
+
+        <p id="error"></p>
+
+        <p style="margin-top:20px;font-size:13px;">
+            Your loveeeloveee make this for you
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- MAIN MONTHSARY WEBSITE -->
+
+<main id="main">
+
+    <div class="top">
+
+        <div class="sunflower">🌻</div>
+
+        <h1>Happy Monthsary!</h1>
+
+        <p class="subtitle">
+            You are my sunshine, always.
+        </p>
+
+    </div>
+
+    <div class="letter-card">
+
+        <h2>💛 To My Favorite Person 💛</h2>
+
+        <p class="message">
+Loveeeloveeeeekoooooooo, I just want to say thank you so much po for staying with me. Thank you for choosing to stay even during the times na hindi po madali ang relationship natin. Thank you for being patient with me, understanding me, and loving me despite my imperfections. I know there are times na nagkakamali ako, may times na hindi ko naipapakita nang maayos yung pagmamahal ko, and may times na nahihirapan tayong intindihin ang isa't isa, pero you still choose to be here.
+
+I'm so grateful to have you in my life, love. Thank you for not giving up on us easily and for giving me chances to become a better partner. I hope you know na hindi ko tine-take for granted lahat ng efforts and love na binibigay mo sa akin. I appreciate even the smallest things you do, and I hope I can make you feel as loved as you make me feel.
+
+I promise to keep learning, growing, and doing my best for us. I don't expect us to be perfect, but I hope we continue choosing each other through the good and difficult days. Thank you for being here, love. Thank you for staying, and thank you for being you.
+
+I love you so muchhh, loveeeloveeeeekoooooooo. Happy 8th monthsary ulit sa atin! I'm looking forward to more monthsaries and memories with you. 🥺🥹🤍        </p>
+
+        <button onclick="showLetter()">
+            Read One More Thing 💌
+        </button>
+
+        <div id="secretLetter">
+
+            <h2>A Promise For You 🌼</h2>
+
+            <p class="message">
+I promise to keep learning how to love
+you better every day.
+
+I may make mistakes, but I never want
+you to doubt how much you mean to me.
+
+Thank you for being you.
+
+Here's to us, to our love, and to
+many more months together.
+
+Forever my loveeeloveeeee
+            </p>
+
+            <div style="font-size:45px;">
+                🌻💛🥹
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        Made with love, especially for you.
+        <br>
+        Your favorite person loves you! 💛
+    </footer>
+
+</main>
+
+
+<!-- PENGUIN COMPANION -->
+
+<div id="penguin">
+
+    <div class="penguin-speech">Hiii! 💛</div>
+
+    <div class="penguin-body">
+
+        <div class="penguin-head">
+            <div class="penguin-eye left-eye"></div>
+            <div class="penguin-eye right-eye"></div>
+            <div class="penguin-beak"></div>
+        </div>
+
+        <div class="penguin-belly"></div>
+
+        <div class="penguin-wing left-wing"></div>
+        <div class="penguin-wing right-wing"></div>
+
+        <div class="penguin-feet">
+            <span></span>
+            <span></span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// PASSWORD
+function unlock() {
+
+    const password =
+        document.getElementById("password").value;
+
+    if (password === "mywife") {
+
+        document.getElementById("passwordScreen").style.display = "none";
+
+        document.getElementById("main").style.display = "block";
+
+        startConfetti();
+
+    } else {
+
+        document.getElementById("error").innerText =
+            "Oops! Wrong password. Try again, love. 🥺";
+
+    }
+
+}
+
+
+// SECOND LETTER
+function showLetter() {
+
+    document.getElementById("secretLetter").style.display = "block";
+
+    startConfetti();
+
+}
+
+
+// FLOATING FLOWERS
+function createFlower() {
+
+    const flower = document.createElement("div");
+
+    flower.className = "flower";
+
+    flower.innerHTML = ["🌻","💛","🌼","✨","💕"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    flower.style.left = Math.random() * 100 + "vw";
+
+    flower.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(flower);
+
+    setTimeout(() => flower.remove(), 8000);
+
+}
+
+setInterval(createFlower, 700);
+
+
+// PENGUIN PEEKING
+const penguin = document.getElementById("penguin");
+
+const speech = document.querySelector(".penguin-speech");
+
+const cuteMessages = [
+    "Hiii! 💛",
+    "I see you! 🥺",
+    "Love you! 💛",
+    "Miss me? 🐧",
+    "I miss you! 💕",
+    "Stay happy! 🌻",
+    "I love you! ✨"
+];
+
+function peekPenguin() {
+
+    const fromRight = Math.random() > 0.5;
+
+    penguin.classList.remove("show-left","show-right");
+
+    speech.textContent =
+        cuteMessages[Math.floor(Math.random() * cuteMessages.length)];
+
+    if (fromRight) {
+        penguin.classList.add("show-right");
+    } else {
+        penguin.classList.add("show-left");
+    }
+
+    setTimeout(() => {
+        penguin.classList.remove("show-left","show-right");
+    }, 3000);
+
+}
+
+// Penguin appears after 2 seconds
+setTimeout(peekPenguin, 2000);
+
+// Every 5 seconds
+setInterval(peekPenguin, 5000);
+
+
+// CONFETTI
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+let pieces = [];
+let running = false;
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+function startConfetti() {
+
+    if (running) return;
+
+    running = true;
+    pieces = [];
+
+    for (let i = 0; i < 130; i++) {
+
+        pieces.push({
+
+            x: Math.random() * canvas.width,
+            y: -Math.random() * canvas.height,
+            size: Math.random() * 8 + 3,
+            speed: Math.random() * 4 + 2,
+
+            color: [
+                "#FFD700",
+                "#FFF176",
+                "#FFFFFF",
+                "#FFB300",
+                "#F4D06F"
+            ][Math.floor(Math.random() * 5)],
+
+            rotation: Math.random() * 360
+
+        });
+
+    }
+
+    let frames = 0;
+
+    function animate() {
+
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+
+        pieces.forEach(p => {
+
+            ctx.save();
+
+            ctx.translate(p.x,p.y);
+            ctx.rotate(p.rotation * Math.PI / 180);
+
+            ctx.fillStyle = p.color;
+
+            ctx.fillRect(
+                -p.size / 2,
+                -p.size / 2,
+                p.size,
+                p.size
+            );
+
+            ctx.restore();
+
+            p.y += p.speed;
+            p.rotation += 3;
+
+        });
+
+        frames++;
+
+        if (frames < 250) {
+
+            requestAnimationFrame(animate);
+
+        } else {
+
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            running = false;
+
+        }
+
+    }
+
+    animate();
+
+}
+
+</script>
+
+</body>
+</html>
